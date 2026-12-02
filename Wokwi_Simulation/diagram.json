@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "author": "IAMC PS-5",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sonar",
+      "top": -170,
+      "left": 20,
+      "attrs": {
+        "distance": "200"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -180,
+      "left": 330,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": 10,
+      "left": 380,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rBlade",
+      "top": 100,
+      "left": 500,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledBlade",
+      "top": 40,
+      "left": 600,
+      "attrs": {
+        "color": "orange",
+        "label": "BLADE"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -120,
+      "left": -150,
+      "attrs": {
+        "volume": "0.2"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnStart",
+      "top": 250,
+      "left": -160,
+      "attrs": {
+        "color": "green",
+        "label": "START/STOP"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnEdge",
+      "top": 330,
+      "left": -160,
+      "attrs": {
+        "color": "yellow",
+        "label": "EDGE SENSOR"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potBatt",
+      "top": 260,
+      "left": 380,
+      "attrs": {
+        "value": "860",
+        "label": "BATTERY"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 250,
+      "left": 0,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 310,
+      "left": 20,
+      "attrs": {
+        "color": "limegreen",
+        "label": "L-FWD"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 250,
+      "left": 60,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 310,
+      "left": 80,
+      "attrs": {
+        "color": "red",
+        "label": "L-REV"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 250,
+      "left": 120,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 310,
+      "left": 140,
+      "attrs": {
+        "color": "limegreen",
+        "label": "R-FWD"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 250,
+      "left": 180,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": 310,
+      "left": 200,
+      "attrs": {
+        "color": "red",
+        "label": "R-REV"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "uno:7",
+      "r1:1",
+      "blue",
+      []
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "blue",
+      []
+    ],
+    [
+      "led1:C",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "uno:8",
+      "r2:1",
+      "blue",
+      []
+    ],
+    [
+      "r2:2",
+      "led2:A",
+      "blue",
+      []
+    ],
+    [
+      "led2:C",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "uno:11",
+      "r3:1",
+      "blue",
+      []
+    ],
+    [
+      "r3:2",
+      "led3:A",
+      "blue",
+      []
+    ],
+    [
+      "led3:C",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "uno:12",
+      "r4:1",
+      "blue",
+      []
+    ],
+    [
+      "r4:2",
+      "led4:A",
+      "blue",
+      []
+    ],
+    [
+      "led4:C",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sonar:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "sonar:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sonar:TRIG",
+      "uno:9",
+      "orange",
+      []
+    ],
+    [
+      "sonar:ECHO",
+      "uno:10",
+      "purple",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "uno:A4",
+      "green",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "uno:A5",
+      "yellow",
+      []
+    ],
+    [
+      "relay:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "relay:GND",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "relay:IN",
+      "uno:4",
+      "orange",
+      []
+    ],
+    [
+      "relay:COM",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "relay:NO",
+      "rBlade:1",
+      "orange",
+      []
+    ],
+    [
+      "rBlade:2",
+      "ledBlade:A",
+      "orange",
+      []
+    ],
+    [
+      "ledBlade:C",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "bz1:1",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bz1:2",
+      "uno:3",
+      "magenta",
+      []
+    ],
+    [
+      "btnStart:1.l",
+      "uno:2",
+      "green",
+      []
+    ],
+    [
+      "btnStart:2.l",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "btnEdge:1.l",
+      "uno:A1",
+      "gold",
+      []
+    ],
+    [
+      "btnEdge:2.l",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "potBatt:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "potBatt:GND",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "potBatt:SIG",
+      "uno:A0",
+      "cyan",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
