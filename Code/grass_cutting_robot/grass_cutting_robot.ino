@@ -51,7 +51,6 @@ LiquidCrystal_I2C lcd(0x27, 16, 2); // address 0x27, 16x2 LCD
 
 bool robotRunning  = false;         // true after START is pressed
 bool cutting       = false;         // true while blade is ON
-int  obstacleCount = 0;
 
 // ============================================================
 void setup() {
@@ -211,7 +210,6 @@ void stopRobot() {
 //  Obstacle / boundary avoidance
 // ============================================================
 void avoidObstacle() {
-  obstacleCount++;
   stopRobot();                                 // blade OFF for safety
   tone(BUZZER, 2000, 150);                     // short beep
   delay(300);
